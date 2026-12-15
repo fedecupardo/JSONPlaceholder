@@ -23,6 +23,12 @@
       Carica tutti
     </button>
   </div>
+  <div class="col-auto">
+    <button type="button" class="btn btn-success"
+            (click)="invia()" [disabled]="loading()">
+      Invia un post
+    </button>
+  </div>
 </div>
 
 @if (loading()) {

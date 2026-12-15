@@ -1,3 +1,20 @@
-<main class="container py-4">
+<nav class="navbar navbar-expand bg-dark mb-4" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/posts">Angular HTTP</a>
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/posts" routerLinkActive="active">Post</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/gatti" routerLinkActive="active">Gatti</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/nasa" routerLinkActive="active">NASA</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container pb-4">
   <router-outlet />
 </main>

@@ -1,3 +1,13 @@
 :host {
   display: block;
 }
+
+.nasa-card {
+  max-width: 62rem;
+}
+
+.apod-image {
+  max-height: 34rem;
+  object-fit: contain;
+  background: #111;
+}

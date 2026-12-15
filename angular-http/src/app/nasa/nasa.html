@@ -1,2 +1,36 @@
 <h2>La foto astronomica del giorno</h2>
-<p>Qui verrà mostrata la risposta dell'API NASA APOD.</p>
+
+@if (loading()) {
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Caricamento...</span>
+  </div>
+}
+
+@if (errore()) {
+  <div class="alert alert-danger mt-3" role="alert">{{ errore() }}</div>
+}
+
+@if (apod(); as a) {
+  <div class="card nasa-card">
+    @if (a.media_type === 'image') {
+      <img [src]="a.url" [alt]="a.title" class="card-img-top apod-image">
+    } @else {
+      <div class="card-body">
+        <a [href]="a.url" target="_blank" rel="noopener">
+          Oggi il contenuto non è un'immagine: aprilo in una nuova scheda
+        </a>
+      </div>
+    }
+
+    <div class="card-body">
+      <h3 class="card-title h5">{{ a.title }}</h3>
+      <p class="text-body-secondary">
+        {{ a.date }}
+        @if (a.copyright) {
+          <span>, © {{ a.copyright }}</span>
+        }
+      </p>
+      <p class="card-text">{{ a.explanation }}</p>
+    </div>
+  </div>
+}

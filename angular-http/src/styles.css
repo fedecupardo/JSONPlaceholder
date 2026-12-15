@@ -1,0 +1,14 @@
+html {
+  min-width: 320px;
+}
+
+body {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

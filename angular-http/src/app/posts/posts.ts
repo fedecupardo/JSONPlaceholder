@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Post } from '../modelli/post';
@@ -10,13 +10,18 @@ import { PostService } from '../services/post-service';
   styleUrl: './posts.css',
   templateUrl: './posts.html'
 })
-export class Posts {
+export class Posts implements OnInit {
   private readonly postService = inject(PostService);
 
   readonly post = signal<Post | null>(null);
   readonly posts = signal<Post[]>([]);
   readonly loading = signal(false);
   readonly errore = signal<string | null>(null);
+  readonly pagina = signal(1);
+
+  ngOnInit(): void {
+    this.caricaPagina(1);
+  }
 
   caricaUno(numero: string): void {
     const id = Number(numero);
@@ -45,6 +50,30 @@ export class Posts {
       },
       error: (err: HttpErrorResponse) => this.gestisciErrore(err)
     });
+  }
+
+  caricaPagina(numeroPagina: number): void {
+    if (numeroPagina < 1 || numeroPagina > 10 || this.loading()) {
+      return;
+    }
+
+    this.inizia();
+    this.postService.getPagina(numeroPagina).subscribe({
+      next: (dati) => {
+        this.posts.set(dati);
+        this.pagina.set(numeroPagina);
+        this.loading.set(false);
+      },
+      error: (err: HttpErrorResponse) => this.gestisciErrore(err)
+    });
+  }
+
+  precedente(): void {
+    this.caricaPagina(this.pagina() - 1);
+  }
+
+  successiva(): void {
+    this.caricaPagina(this.pagina() + 1);
   }
 
   invia(): void {

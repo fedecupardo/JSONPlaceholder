@@ -47,7 +47,14 @@
 }
 
 @if (posts().length > 0) {
-  <h3 class="h5 mt-4">Tutti i post: {{ posts().length }}</h3>
+  <h3 class="h5 mt-4">
+    @if (posts().length === 100) {
+      Tutti i post: {{ posts().length }}
+    } @else {
+      Pagina {{ pagina() }} - post {{ (pagina() - 1) * 10 + 1 }}–{{ pagina() * 10 }}
+    }
+  </h3>
+
   <div class="list-group">
     @for (p of posts(); track p.id) {
       <div class="list-group-item">
@@ -56,4 +63,18 @@
       </div>
     }
   </div>
+
+  @if (posts().length === 10) {
+    <nav class="d-flex align-items-center gap-2 mt-3" aria-label="Paginazione dei post">
+      <button type="button" class="btn btn-outline-primary"
+              (click)="precedente()" [disabled]="pagina() === 1 || loading()">
+        Precedente
+      </button>
+      <span class="small text-body-secondary">Pagina {{ pagina() }} di 10</span>
+      <button type="button" class="btn btn-outline-primary"
+              (click)="successiva()" [disabled]="pagina() === 10 || loading()">
+        Successiva
+      </button>
+    </nav>
+  }
 }

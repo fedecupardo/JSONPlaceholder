@@ -1,3 +1,7 @@
 :host {
   display: block;
 }
+
+.card {
+  max-width: 52rem;
+}
